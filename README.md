@@ -1,31 +1,29 @@
 # Wanderly — Interactive Travel Landing Page
 
 A responsive, interactive travel website built with **HTML5, CSS3, vanilla JavaScript,
-and a dependency-free Node.js backend**. It combines Wanderly's existing hand-picked trips
+and Vercel Serverless Functions**. It combines Wanderly's existing hand-picked trips
 with live destination research, personalized itinerary ideas, weather, maps, and travel searches.
 
 ## Run it
 
-1. Use Node.js 18 or newer. Copy `.env.example` to `.env` and set `TAVILY_API_KEY` to your Tavily API key. Optionally set `GOOGLE_MAPS_API_KEY` for Google Maps Place Autocomplete (otherwise Open-Meteo Geocoding is used).
-2. Wanderly's current Node.js backend handles email/password accounts and stores account and trip data locally under `data/`. Keep that folder private and back it up if you need to preserve local accounts and saved trips. For production or multi-device accounts, replace the local auth store with a managed authentication provider before deployment.
-3. Run `npm run dev` and open the URL shown in the terminal (default: `http://localhost:5173`).
-4. No `npm install` is needed. Tavily search, itinerary, flight and hotel research require internet access and the key. Real-time place autocomplete, weather, maps and Commons photos need internet access.
+1. Use Node.js 18 or newer and install the Vercel CLI (`npm install --global vercel`).
+2. Set `TAVILY_API_KEY` in Vercel's project environment variables. Optionally set `GOOGLE_MAPS_API_KEY` for Google Maps Place Autocomplete (otherwise Open-Meteo Geocoding is used). For local development, copy `.env.example` to `.env` and set the keys there.
+3. Run `npm run dev` to use Vercel's local function runtime.
+4. Deploy the project with `vercel`. Vercel serves the static site and runs the API handler in `api/[...path].js` as a Serverless Function.
 
-> The live destination search works through the Node.js server. Opening `index.html` directly
-> or using a static-only server will not provide the `/api/` endpoints.
+> Account and saved-trip data use local JSON files under `data/` in local development. Vercel's
+> function filesystem is not persistent, so deployed account endpoints return `503` until they
+> are migrated to a managed database/auth provider.
+>
 > Keep `.env` private. If a key has been pasted into a chat, shared, or committed, revoke it
 > with Tavily and replace it before using the app.
-
-> If the planner says it cannot reach the server, keep `npm run dev` running and open the exact
-> `http://localhost:...` address printed in that terminal. Do not use a preview URL after its
-> development server has stopped.
 
 ## Folder structure
 
 ```text
 wanderly/
-├── package.json   npm run dev command (no dependencies)
-├── server.js      dependency-free local development server
+├── package.json   Vercel local development command
+├── api/           Vercel Serverless Function API handler
 ├── index.html      markup for every section + overlays
 ├── style.css       design tokens, components, responsive rules
 ├── script.js       all behaviour (data, search, planner, booking, modals)
